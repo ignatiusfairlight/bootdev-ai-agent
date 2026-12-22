@@ -1,5 +1,7 @@
 import os
 
+from openai.types.chat import ChatCompletionToolParam
+
 
 def write_file(working_directory: str, file_path: str, content: str) -> str:
     try:
@@ -22,4 +24,27 @@ def write_file(working_directory: str, file_path: str, content: str) -> str:
         
     except Exception as e:
       return f"Error: {e}"
+
+
+schema_write_file: ChatCompletionToolParam = {
+    "type": "function",
+    "function": {
+        "name": "write_file",
+        "description": "Create a new markdown file in the selected directory",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "file_path": {
+                    "type": "string",
+                    "description": "The path to file",
+                },
+                "content": {
+                    "type": "string",
+                    "description": "The content of the new file",
+                }
+            },
+            "required": ["file_path"],
+        }
+    }
+}      
       

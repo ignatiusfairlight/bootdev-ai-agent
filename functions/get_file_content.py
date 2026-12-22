@@ -1,5 +1,7 @@
 import os
 
+from openai.types.chat import ChatCompletionToolParam
+
 from config import MAX_CHARS
 
 
@@ -24,4 +26,24 @@ def get_file_content(working_directory: str, file_path: str) -> str:
         return content
         
     except Exception as e:
-      return f"Error: {e}" 
+      return f"Error: {e}"
+
+
+schema_get_file_content: ChatCompletionToolParam = {
+    "type": "function",
+    "function": {
+        "name": "get_file_content",
+        "description": "Show the content of a file, up to 10000 characters",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "file_path": {
+                    "type": "string",
+                    "description": "The path to file",
+                },
+            },
+            "required": ["file_path"],
+        }
+    }
+}
+ 

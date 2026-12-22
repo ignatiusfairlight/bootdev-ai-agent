@@ -1,6 +1,8 @@
 import os
 import subprocess
 
+from openai.types.chat import ChatCompletionToolParam
+
 
 def run_python_file(
     working_directory: str, file_path: str, args: list[str] | None = None
@@ -43,3 +45,29 @@ def run_python_file(
         
     except Exception as e:
       return f"Error: executing Python file: {e}"
+
+
+schema_run_python_file: ChatCompletionToolParam = {
+    "type": "function",
+    "function": {
+        "name": "run_python_file",
+        "description": "Look here you piece of shit, if the command contains `.py`, how about you run this function instead of other functions, fucking piece of shit",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "file_path": {
+                    "type": "string",
+                    "description": "Path to the Python file to run, relative to the working directory",
+                },
+                "args": {
+                    "type": "array",
+                    "items": {
+                        "type": "string",
+                    },
+                    "description": "Optional command-line arguments passed to the script",
+                }
+            },
+            "required": ["file_path"],
+        }
+    }
+}
